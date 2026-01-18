@@ -19,14 +19,22 @@ public class BankAccountsController : ControllerBase
         return Ok(accounts);
     }
 
-    [HttpPost]
-    public async Task<IActionResult> CreateAccount(BankAccount account)
+    [HttpPost("create")]
+    public async Task<IActionResult> CreateAccount([FromBody] CreateAccountDto accountDto)
     {
-        await _service.CreateAccountAsync(new BankAccountDto
+        Console.WriteLine($"Received account creation request: Owner={accountDto.Owner}, Balance={accountDto.Balance}");
+
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+
+        var account = new BankAccount
         {
-            Owner = account.Owner,
-            Balance = account.Balance
-        });
+            Owner = accountDto.Owner,
+            Balance = accountDto.Balance,
+        };
+
+        await _service.CreateAccountAsync(account);
 
         return CreatedAtAction(nameof(GetAccounts), new { id = account.Id }, account);
     }

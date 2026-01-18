@@ -22,8 +22,16 @@ public class BankService : IBankService
             .ToListAsync();
     }
 
-    public Task<BankAccountDto> CreateAccountAsync(BankAccountDto accountDto)
+    public async Task<BankAccountDto> CreateAccountAsync(BankAccount accountDto)
     {
-        throw new NotImplementedException();
+        await _dbContext.BankAccounts.AddAsync(accountDto);
+        await _dbContext.SaveChangesAsync();
+
+        return new BankAccountDto
+        {
+            Id = accountDto.Id,
+            Owner = accountDto.Owner,
+            Balance = accountDto.Balance
+        };
     }
 }

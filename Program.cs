@@ -11,6 +11,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
+// V1__create_bank_accounts.sql
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

@@ -123,3 +123,4 @@
 /Users/sp56/dotnet/BankApi/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
 /Users/sp56/dotnet/BankApi/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
 /Users/sp56/dotnet/BankApi/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/Users/sp56/dotnet/BankApi/obj/Debug/net10.0/BankApi.sourcelink.json
